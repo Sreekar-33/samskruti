@@ -74,7 +74,7 @@ Edit `.env.local` with your credentials:
 
 ```env
 # MongoDB — get a free cluster at https://www.mongodb.com/atlas
-MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/samskruti
+MONGODB_URI=your-mongodb-connection-string
 
 # NextAuth — generate a secret with: openssl rand -base64 32
 NEXTAUTH_SECRET=your-generated-secret-here
