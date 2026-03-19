@@ -54,7 +54,7 @@ export default function RootLayout({
         <CartProvider>
           <Providers>
             <Navbar />
-            <main>{children}</main>
+            {children}
             <Footer />
             <CartDrawer />
           </Providers>

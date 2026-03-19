@@ -9,7 +9,7 @@ export async function GET(request: NextRequest) {
 
     const { searchParams } = request.nextUrl;
     const category = searchParams.get('category');
-    const type = searchParams.get('type');
+    const types = searchParams.getAll('type');
     const featured = searchParams.get('featured');
     const sort = searchParams.get('sort') || 'createdAt';
     const page = Math.max(1, parseInt(searchParams.get('page') || '1', 10));
@@ -18,8 +18,18 @@ export async function GET(request: NextRequest) {
     // Build filter
     const filter: Record<string, unknown> = {};
     if (category) filter.category = category;
-    if (type) filter.type = type;
+    if (types.length > 0) {
+      filter.type = types.length === 1 ? types[0] : { $in: types };
+    }
     if (featured === 'true') filter.featured = true;
+
+    const minPrice = searchParams.get('minPrice');
+    const maxPrice = searchParams.get('maxPrice');
+    if (minPrice || maxPrice) {
+      filter.price = {};
+      if (minPrice) (filter.price as Record<string, number>).$gte = Number(minPrice);
+      if (maxPrice) (filter.price as Record<string, number>).$lte = Number(maxPrice);
+    }
 
     // Build sort object
     let sortObj: Record<string, 1 | -1> = { createdAt: -1 };
@@ -71,6 +81,11 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   try {
+    const adminKey = request.headers.get('x-admin-key');
+    if (!adminKey || adminKey !== process.env.ADMIN_API_KEY) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
     await connectDB();
 
     const body = await request.json();

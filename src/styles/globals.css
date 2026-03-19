@@ -49,8 +49,8 @@
 
   /* Hide default cursor on non-touch devices for custom cursor */
   @media (hover: hover) and (pointer: fine) {
-    * {
-      cursor: none !important;
+    *:not(input):not(textarea):not(select) {
+      cursor: none;
     }
   }
 }

@@ -253,9 +253,34 @@ export function CartDrawer() {
                     {formatPrice(subtotal)}
                   </span>
                 </div>
-                <Link
-                  href="/checkout"
-                  onClick={closeCart}
+                <button
+                  type="button"
+                  onClick={async () => {
+                    try {
+                      const res = await fetch('/api/checkout', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                          items: items.map((item) => ({
+                            productId: item.id,
+                            quantity: item.quantity,
+                            size: item.size,
+                            color: item.color,
+                          })),
+                        }),
+                      });
+                      const data = await res.json();
+                      if (data.sessionId) {
+                        const stripe = await import('@stripe/stripe-js').then((m) =>
+                          m.loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!)
+                        );
+                        await stripe?.redirectToCheckout({ sessionId: data.sessionId });
+                      }
+                    } catch {
+                      // Handle error silently
+                    }
+                    closeCart();
+                  }}
                   className={cn(
                     'block w-full bg-gold-500 py-4 text-center',
                     'font-sans text-sm font-semibold uppercase tracking-wider text-surface',
@@ -263,7 +288,7 @@ export function CartDrawer() {
                   )}
                 >
                   Checkout
-                </Link>
+                </button>
               </div>
             )}
           </motion.div>

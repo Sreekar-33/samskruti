@@ -128,13 +128,13 @@ export function Navbar() {
               <Search className="h-5 w-5" strokeWidth={1.5} />
             </button>
 
-            <Link
-              href="/wishlist"
+            <button
+              type="button"
               aria-label="Wishlist"
               className="text-cream/80 transition-colors duration-300 hover:text-gold-500"
             >
               <Heart className="h-5 w-5" strokeWidth={1.5} />
-            </Link>
+            </button>
 
             <button
               type="button"

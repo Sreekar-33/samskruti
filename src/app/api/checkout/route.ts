@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import mongoose from 'mongoose';
 import { connectDB } from '@/lib/db';
 import { getStripe } from '@/lib/stripe';
 import Product from '@/models/Product';
@@ -20,6 +21,16 @@ export async function POST(request: NextRequest) {
         { error: 'Items array is required and must not be empty' },
         { status: 400 }
       );
+    }
+
+    // Validate product IDs
+    for (const item of items) {
+      if (!mongoose.Types.ObjectId.isValid(item.productId)) {
+        return NextResponse.json(
+          { error: `Invalid product ID: ${item.productId}` },
+          { status: 400 }
+        );
+      }
     }
 
     await connectDB();
@@ -107,14 +118,15 @@ export async function POST(request: NextRequest) {
         ],
       }),
       metadata: {
-        items: JSON.stringify(
+        orderItems: JSON.stringify(
           items.map((item) => ({
-            productId: item.productId,
-            quantity: item.quantity,
-            size: item.size,
-            color: item.color,
+            p: item.productId,
+            q: item.quantity,
+            s: item.size,
+            c: item.color,
           }))
-        ),
+        ).slice(0, 500),
+        itemCount: String(items.length),
       },
       shipping_address_collection: {
         allowed_countries: ['IN'],

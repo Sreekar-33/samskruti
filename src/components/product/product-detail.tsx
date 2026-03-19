@@ -50,32 +50,6 @@ interface ProductDetailProps {
 /*  Placeholder related products                                       */
 /* ------------------------------------------------------------------ */
 
-const relatedProducts = [
-  {
-    slug: 'heritage-kurta',
-    name: 'Heritage Embroidered Kurta',
-    price: 4999,
-    image: '/images/placeholder-1.jpg',
-  },
-  {
-    slug: 'silk-drape-top',
-    name: 'Silk Drape Top',
-    price: 3499,
-    image: '/images/placeholder-2.jpg',
-  },
-  {
-    slug: 'brocade-blazer',
-    name: 'Brocade Structured Blazer',
-    price: 7999,
-    image: '/images/placeholder-3.jpg',
-  },
-  {
-    slug: 'chanderi-shirt',
-    name: 'Chanderi Cotton Shirt',
-    price: 2999,
-    image: '/images/placeholder-4.jpg',
-  },
-];
 
 /* ------------------------------------------------------------------ */
 /*  Component                                                          */
@@ -430,9 +404,10 @@ export default function ProductDetail({ product }: ProductDetailProps) {
                 <Button
                   variant="outline"
                   size="lg"
-                  className="w-full"
+                  className="w-full opacity-50 cursor-not-allowed"
+                  disabled
                 >
-                  Add to Wishlist
+                  Wishlist Coming Soon
                 </Button>
               </div>
             </div>
@@ -466,44 +441,6 @@ export default function ProductDetail({ product }: ProductDetailProps) {
           <SizeGuide category={product.category} />
         </Modal>
 
-        {/* -------------------------------------------------------- */}
-        {/*  You May Also Like                                         */}
-        {/* -------------------------------------------------------- */}
-        <section className="mt-24">
-          <ScrollReveal>
-            <h2 className="font-serif text-2xl md:text-3xl text-white mb-10">
-              You May Also Like
-            </h2>
-          </ScrollReveal>
-
-          <div className="flex gap-5 overflow-x-auto pb-4 -mx-4 px-4 snap-x snap-mandatory scrollbar-hide">
-            {relatedProducts.map((item, i) => (
-              <ScrollReveal key={item.slug} delay={i * 0.1}>
-                <Link
-                  href={`/product/${item.slug}`}
-                  className="group flex-shrink-0 w-56 sm:w-64"
-                >
-                  <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#1A1A1A] mb-3">
-                    <Image
-                      src={item.image}
-                      alt={item.name}
-                      fill
-                      sizes="256px"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#0A0A0A]/50 to-transparent pointer-events-none" />
-                  </div>
-                  <h3 className="font-serif text-sm text-[#F5F0E8] group-hover:text-[#C9A84C] transition-colors leading-snug">
-                    {item.name}
-                  </h3>
-                  <p className="font-sans text-sm text-[#D4AF37] mt-1">
-                    {formatPrice(item.price)}
-                  </p>
-                </Link>
-              </ScrollReveal>
-            ))}
-          </div>
-        </section>
       </div>
     </main>
   );

@@ -13,15 +13,15 @@ const QUICK_LINKS = [
   { label: 'Shop Men', href: '/shop?category=men' },
   { label: 'Shop Women', href: '/shop?category=women' },
   { label: 'About', href: '/about' },
-  { label: 'Contact', href: '/contact' },
+  { label: 'Contact', href: '#' },
 ];
 
 const CUSTOMER_CARE = [
-  { label: 'Size Guide', href: '/size-guide' },
-  { label: 'Shipping & Returns', href: '/shipping-returns' },
-  { label: 'FAQ', href: '/faq' },
-  { label: 'Privacy Policy', href: '/privacy' },
-  { label: 'Terms', href: '/terms' },
+  { label: 'Size Guide', href: '#' },
+  { label: 'Shipping & Returns', href: '#' },
+  { label: 'FAQ', href: '#' },
+  { label: 'Privacy Policy', href: '#' },
+  { label: 'Terms', href: '#' },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -76,13 +76,27 @@ const SOCIAL_LINKS = [
 export function Footer() {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email.trim()) return;
-    // In production, this would call an API endpoint
-    setSubscribed(true);
-    setEmail('');
+    if (!email.trim() || submitting) return;
+    setSubmitting(true);
+    try {
+      const res = await fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, source: 'footer' }),
+      });
+      if (res.ok) {
+        setSubscribed(true);
+        setEmail('');
+      }
+    } catch {
+      // Silently handle error
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -189,13 +203,14 @@ export function Footer() {
                 />
                 <button
                   type="submit"
+                  disabled={submitting}
                   className={cn(
                     'w-full bg-gold-500 px-4 py-3',
                     'font-sans text-sm font-semibold uppercase tracking-wider text-surface',
-                    'transition-all duration-300 hover:brightness-110',
+                    'transition-all duration-300 hover:brightness-110 disabled:opacity-50',
                   )}
                 >
-                  Subscribe
+                  {submitting ? 'Subscribing...' : 'Subscribe'}
                 </button>
               </form>
             )}

@@ -84,6 +84,9 @@ NEXTAUTH_URL=http://localhost:3000
 STRIPE_SECRET_KEY=sk_test_your_key_here
 NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_your_key_here
 STRIPE_WEBHOOK_SECRET=whsec_your_webhook_secret_here
+
+# Admin — used to protect product CRUD endpoints
+ADMIN_API_KEY=choose-a-secure-admin-key
 ```
 
 > **Note:** The frontend works fully without these env vars — animations, navigation, and UI are all functional. You only need the env vars for database features (products from DB, email signup) and payments.
@@ -223,6 +226,17 @@ Set these in your hosting provider's dashboard:
 - `STRIPE_WEBHOOK_SECRET` — Your production webhook signing secret
 
 ---
+
+## Architecture
+
+See [ARCHITECTURE.md](./ARCHITECTURE.md) for the full technical architecture documentation, including:
+
+- System architecture diagram
+- Data flow diagrams (checkout, filtering, cart state)
+- Animation architecture
+- Database schemas
+- Security model
+- Design system tokens
 
 ## License
 
